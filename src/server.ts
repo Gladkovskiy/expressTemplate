@@ -10,7 +10,7 @@ import rateLimiter from "@/common/middleware/rateLimiter";
 import requestLogger from "@/common/middleware/requestLogger";
 import { env } from "@/common/utils/envConfig";
 
-const logger = pino({ name: "server start" });
+const logger = pino({ name: "server start", transport: { target: "pino-pretty" } });
 const app: Express = express();
 
 // Set the application to trust the reverse proxy
